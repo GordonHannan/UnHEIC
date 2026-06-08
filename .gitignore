@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Personal / sample images (don't publish your own photos)
+*.HEIC
+*.heic
+*.jpg
+*.jpeg
+*.png
