@@ -10,3 +10,6 @@ Icon?
 *.jpg
 *.jpeg
 *.png
+
+# Windows build output
+windows/build/
