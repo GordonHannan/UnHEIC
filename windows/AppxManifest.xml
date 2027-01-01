@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Sparse" package: gives UnHEIC.exe the package identity Windows 11 requires
+  before an app may add entries to the main right-click menu. The files stay
+  where the installer put them (ExternalLocation); nothing is installed from a Store.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  IgnorableNamespaces="uap uap10 rescap desktop4 desktop5 com">
+
+  <Identity Name="UnHEIC" Publisher="CN=UnHEIC" Version="1.0.0.0" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>UnHEIC</DisplayName>
+    <PublisherDisplayName>UnHEIC</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="UnHEIC" Executable="UnHEIC.exe" uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements
+        AppListEntry="none"
+        DisplayName="UnHEIC"
+        Description="Convert HEIC and other images to JPEG or PNG from the right-click menu"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Image types only. Keep in sync with Images.Extensions in src\UnHEIC.cs and install.ps1. -->
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type=".heic"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".heif"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".hif"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".avif"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".jpg"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".jpeg"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".png"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".webp"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".bmp"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".tif"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".tiff"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".gif"><desktop5:Verb Id="UnHEIC" Clsid="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" /></desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <!-- No Arguments: COM appends "-Embedding" on its own. -->
+            <com:ExeServer Executable="UnHEIC.exe" DisplayName="UnHEIC">
+              <com:Class Id="6F0B6A0E-3C1B-4B7E-9D52-7A1E5C0D4E11" DisplayName="UnHEIC Convert" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>
